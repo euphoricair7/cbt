@@ -21,6 +21,7 @@ class KvmRbdFio(Benchmark):
         self.total_procs = self.concurrent_procs * len(settings.getnodes('clients').split(','))
 
         self.time = str(config.get('time', '300'))
+        self.time_based = bool(config.get('time_based', False))
         self.ramp = str(config.get('ramp', '0'))
         self.startdelay = config.get('startdelay', None)
         self.rate_iops = config.get('rate_iops', None)
